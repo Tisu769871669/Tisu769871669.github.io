@@ -1,4 +1,4 @@
-import { mkdirSync, copyFileSync, readdirSync, readFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, copyFileSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 const distDir = 'dist'
@@ -12,6 +12,7 @@ const projectBlock = contentSource.match(/export const projects:[\s\S]*?\n\]/)?.
 const projectSlugs = Array.from(projectBlock.matchAll(/slug: '([^']+)'/g), (match) => match[1])
 
 const routes = [
+  'notes',
   'blog',
   'projects',
   'about',
@@ -26,3 +27,13 @@ for (const route of routes) {
 }
 
 console.log(`Generated ${routes.length} static route entries.`)
+
+// 根地址是作品集：笔记的入口都复制好以后，再把 portfolio/ 盖到根目录，只允许它替换 index.html。
+const portfolioDir = 'portfolio'
+for (const name of readdirSync(portfolioDir)) {
+  if (name !== 'index.html' && existsSync(join(distDir, name))) {
+    throw new Error(`portfolio/${name} would overwrite a file of the notes site`)
+  }
+}
+cpSync(portfolioDir, distDir, { recursive: true })
+console.log('Placed the portfolio at the site root.')

@@ -41,6 +41,7 @@ type Route =
   | { name: 'projects' }
   | { name: 'project'; slug: string }
   | { name: 'about' }
+  | { name: 'missing' }
 
 type ThemeName = 'light' | 'dark'
 
@@ -71,7 +72,8 @@ function parseRoute(): Route {
   if (segments[0] === 'projects' && segments[1]) return { name: 'project', slug: segments[1] }
   if (segments[0] === 'projects') return { name: 'projects' }
   if (segments[0] === 'about') return { name: 'about' }
-  return { name: 'home' }
+  if (segments.length === 0 || (segments[0] === 'notes' && segments.length === 1)) return { name: 'home' }
+  return { name: 'missing' }
 }
 
 function navigate(path: string) {
@@ -159,6 +161,7 @@ export function App() {
           {route.name === 'projects' && <ProjectsPage activeSpace={selectedSpace} />}
           {route.name === 'project' && <ProjectPage slug={route.slug} />}
           {route.name === 'about' && <AboutPage />}
+          {route.name === 'missing' && <NotFound title="没有这个页面" />}
         </main>
       </div>
       <SiteFooter />
@@ -200,13 +203,15 @@ function SiteHeader({
 
   return (
     <header className="site-header">
-      <a className="brand" href="/" onClick={(event) => handleInternalLink(event, '/')}>
+      <a className="brand" href="/notes/" onClick={(event) => handleInternalLink(event, '/notes/')}>
         <span className="brand-mark">JN</span>
         <span className="brand-text">
           <strong>{siteProfile.name}</strong>
         </span>
       </a>
       <nav aria-label="主导航">
+        {/* 作品集是单独的静态页，要整页跳转，不走站内路由 */}
+        <a href="/">作品集</a>
         {links.map((link) => (
           <a
             aria-current={activeSection === link.key ? 'page' : undefined}
@@ -798,7 +803,7 @@ function NotFound({ title }: { title: string }) {
   return (
     <section className="page-wrap">
       <h1>{title}</h1>
-      <LinkButton to="/">返回首页</LinkButton>
+      <LinkButton to="/notes/">回笔记首页</LinkButton>
     </section>
   )
 }

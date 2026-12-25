@@ -1313,6 +1313,14 @@ input:focus-visible {
 }
 
 @media (max-width: 720px) {
+  .site-header nav {
+    gap: 4px;
+  }
+
+  .site-header nav a {
+    padding: 0 10px;
+  }
+
   .workspace-shell,
   .workspace-shell.sidebar-collapsed {
     grid-template-columns: 1fr;
