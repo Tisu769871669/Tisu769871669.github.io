@@ -6,7 +6,6 @@ import webDebuggingRaw from '../content/posts/web-debugging-notes.mdx?raw'
 import frpRaw from '../content/posts/frp-public-web-bridge.mdx?raw'
 import promptInjectionRaw from '../content/posts/prompt-injection-guard-architecture.mdx?raw'
 import paperReadingRaw from '../content/posts/read-security-paper-mainline.mdx?raw'
-import adversarialWorkflowRaw from '../content/posts/adversarial-training-workflow.mdx?raw'
 import agentHttpBridgeRaw from '../content/posts/agent-http-bridge-contract.mdx?raw'
 import leadgenSkillRaw from '../content/posts/leadgen-skill-pipeline-notes.mdx?raw'
 import agentFailureReplayRaw from '../content/posts/agent-failure-replay-observability.mdx?raw'
@@ -14,8 +13,6 @@ import modelAdapterRaw from '../content/posts/model-adapter-openai-compatible-bo
 import ragJsonStoreRaw from '../content/posts/rag-json-store-citation-checklist.mdx?raw'
 import ideWritebackRaw from '../content/posts/ide-preview-writeback-state-machine.mdx?raw'
 import difyInputNormalizeRaw from '../content/posts/dify-input-normalization-workflow.mdx?raw'
-import biatIdsRaw from '../content/posts/biat-ids-research-mainline.mdx?raw'
-import researchBoundariesRaw from '../content/posts/research-contribution-boundaries.mdx?raw'
 import tushareApiRaw from '../content/posts/tushare-data-api-indexing.mdx?raw'
 import notesSiteDesignRaw from '../content/posts/notes-site-design-and-tech-stack.mdx?raw'
 import guiyangOpsRaw from '../content/posts/guiyang-ops-disaster-recovery-notes.mdx?raw'
@@ -220,7 +217,6 @@ export const postSources: PostSource[] = [
   { slug: 'frp-public-web-bridge', raw: frpRaw },
   { slug: 'prompt-injection-guard-architecture', raw: promptInjectionRaw },
   { slug: 'read-security-paper-mainline', raw: paperReadingRaw },
-  { slug: 'adversarial-training-workflow', raw: adversarialWorkflowRaw },
   { slug: 'agent-http-bridge-contract', raw: agentHttpBridgeRaw },
   { slug: 'leadgen-skill-pipeline-notes', raw: leadgenSkillRaw },
   { slug: 'agent-failure-replay-observability', raw: agentFailureReplayRaw },
@@ -228,8 +224,6 @@ export const postSources: PostSource[] = [
   { slug: 'rag-json-store-citation-checklist', raw: ragJsonStoreRaw },
   { slug: 'ide-preview-writeback-state-machine', raw: ideWritebackRaw },
   { slug: 'dify-input-normalization-workflow', raw: difyInputNormalizeRaw },
-  { slug: 'biat-ids-research-mainline', raw: biatIdsRaw },
-  { slug: 'research-contribution-boundaries', raw: researchBoundariesRaw },
   { slug: 'tushare-data-api-indexing', raw: tushareApiRaw },
   { slug: 'notes-site-design-and-tech-stack', raw: notesSiteDesignRaw },
   { slug: 'guiyang-ops-disaster-recovery-notes', raw: guiyangOpsRaw },
