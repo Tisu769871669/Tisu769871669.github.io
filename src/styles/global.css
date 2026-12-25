@@ -175,10 +175,14 @@ a {
   align-items: start;
   display: grid;
   gap: 24px;
-  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
   margin: 0 auto;
   max-width: 1480px;
   padding: 0 24px;
+}
+
+.workspace-shell.sidebar-collapsed {
+  grid-template-columns: 72px minmax(0, 1fr);
 }
 
 .site-header {
@@ -1280,6 +1284,20 @@ input:focus-visible {
     animation-duration: 1ms !important;
     scroll-behavior: auto !important;
     transition-duration: 1ms !important;
+  }
+}
+
+/* 左边栏展开后正文变窄：标题缩到一行放得下，再窄就改成上下排 */
+@media (min-width: 721px) and (max-width: 1440px) {
+  .hero h1 {
+    font-size: clamp(48px, 5.4vw, 76px);
+  }
+}
+
+@media (max-width: 1180px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
   }
 }
 

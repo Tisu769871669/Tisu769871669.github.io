@@ -28,6 +28,7 @@ import {
   ideaNotes,
   posts,
   projects,
+  readContactEmail,
   searchPosts,
   siteProfile,
   technologySpaces
@@ -225,7 +226,7 @@ function SiteHeader({
         <a aria-label="GitHub" className="icon-link" href={siteProfile.contact.github} rel="noreferrer" target="_blank">
           <Github size={18} />
         </a>
-        <a aria-label="邮箱" className="icon-link" href={`mailto:${siteProfile.contact.email}`}>
+        <a aria-label="邮箱" className="icon-link" href={`mailto:${readContactEmail()}`}>
           <Mail size={18} />
         </a>
         <button
@@ -595,8 +596,8 @@ function AboutPage() {
             <a href={siteProfile.contact.github} rel="noreferrer" target="_blank">
               <Github size={18} /> GitHub
             </a>
-            <a href={`mailto:${siteProfile.contact.email}`}>
-              <Mail size={18} /> {siteProfile.contact.email}
+            <a href={`mailto:${readContactEmail()}`}>
+              <Mail size={18} /> {readContactEmail()}
             </a>
           </div>
         </div>

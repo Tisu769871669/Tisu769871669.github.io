@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
-import { posts, projects, siteProfile } from '../lib/content'
+import { posts, projects, readContactEmail, siteProfile } from '../lib/content'
+
+const portfolio = readFileSync('portfolio/index.html', 'utf8')
 
 describe('public content privacy', () => {
   it('does not expose phone numbers or company-specific interview material', () => {
@@ -14,9 +16,21 @@ describe('public content privacy', () => {
   })
 
   it('keeps contact surface to email and GitHub only', () => {
-    expect(siteProfile.contact.email).toBe('769871669@qq.com')
+    expect(readContactEmail()).toMatch(/^[^@\s]+@[^@\s]+$/)
+    expect(portfolio).toContain(`data-m="${siteProfile.contact.emailCode}"`)
     expect(siteProfile.contact.github).toBe('https://github.com/Tisu769871669')
-    expect(Object.keys(siteProfile.contact)).toEqual(['email', 'github'])
+    expect(Object.keys(siteProfile.contact)).toEqual(['emailCode', 'github'])
+  })
+
+  it('never spells the email out in the source', () => {
+    const sources = ['src', 'scripts', 'public'].flatMap((dir) =>
+      readdirSync(dir, { recursive: true })
+        .map((file) => `${dir}/${file}`)
+        .filter((file) => /\.(tsx?|mdx|mjs|css|html)$/.test(file))
+    )
+    for (const file of [...sources, 'index.html', 'README.md']) {
+      expect(readFileSync(file, 'utf8').includes(readContactEmail()), file).toBe(false)
+    }
   })
 
   it('avoids first-person self-packaging in public copy', () => {
@@ -28,7 +42,10 @@ describe('public content privacy', () => {
     ]
     const publicCopy = publicCopyFiles.map((file) => readFileSync(file, 'utf8')).join('\n')
 
-    expect(publicCopy).not.toContain('朱军')
+    // 真名只出现在作品集里，从那边读出来比对，不写在这里。
+    const realName = portfolio.match(/<title>(.+?)的作品集/)?.[1]
+    expect(realName).toBeTruthy()
+    expect(publicCopy).not.toContain(realName)
     expect(publicCopy).not.toContain('ZJ')
     expect(publicCopy).not.toContain('我')
   })

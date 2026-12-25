@@ -76,7 +76,8 @@ export const siteProfile = {
   focus:
     '当场想清楚的东西，过几天常常会变模糊。先留下可搜索的草稿，后面回头查会轻松一些。',
   contact: {
-    email: '769871669@qq.com',
+    // 倒过来再编码，和作品集里的写法一样，免得明文邮箱被爬走。
+    emailCode: 'bmMudWRlLnRzdWpuQDk2NjE3ODk2Nw==',
     github: 'https://github.com/Tisu769871669'
   },
   principles: [
@@ -84,6 +85,10 @@ export const siteProfile = {
     '把调试过程留下来，下一次少靠记忆找路',
     '方法可以公开，敏感细节留在本地'
   ]
+}
+
+export function readContactEmail(): string {
+  return Array.from(atob(siteProfile.contact.emailCode)).reverse().join('')
 }
 
 export const projects: Project[] = [
@@ -134,7 +139,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'guiyang-ops-disaster-recovery',
-    title: '贵阳运维与灾备记录',
+    title: '某客户现场运维与灾备记录',
     summary:
       '整理一次线下运维和灾备过程，把环境部署、数据同步、系统镜像、恢复验证和后处理拆成可复用检查点。',
     problem:
